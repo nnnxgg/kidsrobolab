@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KidsRoboLab - Школа робототехніки та програмування | Київ</title>
+<meta name="description" content="KidsRoboLab - школа робототехніки та програмування для дітей від 4 до 11 років у Києві. Практичні заняття на LEGO Education, творчість, сучасні технології.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ДИЗАЙН-ТОКЕНЫ (СВЕТЛАЯ ТЕМА ПО УМОЛЧАНИЮ)
+   ========================================================= */
+:root {
+  --pink: #EC2180;
+  --pink-light: #FF4DA6;
+  --pink-dark: #C4186A;
+  
+  /* Светлая тема */
+  --bg: #FFFFFF;
+  --bg-alt: #F8F9FC;
+  --surface: #FFFFFF;
+  --surface-2: #F0F2F5;
+  --border: #E4E4EA;
+  --text-main: #0A0A10;
+  --text-muted: #5A5A66;
+  
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,.06);
+  --shadow-lg: 0 20px 50px rgba(236,33,128,.15);
+  --font: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-logo: 'Russo One', sans-serif;
+  --maxw: 1240px;
+  --transition: all .35s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Тёмная тема */
+[data-theme="dark"] {
+  --bg: #0B0B12;
+  --bg-alt: #0E0E16;
+  --surface: #15151F;
+  --surface-2: #1C1C28;
+  --border: rgba(255,255,255,.09);
+  --text-main: #F2F2F7;
+  --text-muted: #9C9CB2;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+  --shadow-lg: 0 20px 50px rgba(236,33,128,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text-main);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased; transition: background .4s ease, color .4s ease;}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+::selection{background:var(--pink);color:#fff}
+
+/* ---------- Logo (custom) ---------- */
+.brand{display:inline-flex;align-items:center;text-decoration:none}
+.brand img{height:44px;width:auto;display:block;border-radius:10px;background:#fff;padding:3px 6px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;padding:16px 30px;border-radius:100px;transition:var(--transition);white-space:nowrap;font-family:var(--font)}
+.btn-primary{background:var(--pink);color:#fff;box-shadow:0 8px 24px rgba(236,33,128,.35)}
+.btn-primary:hover{background:var(--pink-dark);transform:translateY(-2px);box-shadow:0 12px 30px rgba(236,33,128,.5)}
+.btn-secondary{background:var(--surface-2);color:var(--text-main);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--pink-light);color:var(--pink-light);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text-main);border:2px solid var(--border)}
+.btn-outline:hover{background:var(--text-main);color:var(--bg);border-color:var(--text-main)}
+.btn-white{background:#fff;color:var(--pink);font-weight:800}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.btn-sm{padding:12px 22px;font-size:14px}
+.btn-lg{padding:20px 40px;font-size:18px}
+
+/* Переключатель темы */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+.theme-toggle:hover {
+  background: var(--surface-2);
+  border-color: var(--pink-light);
+}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:1000;background:var(--bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:var(--transition)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:24px}
+.nav-links{display:flex;align-items:center;gap:20px;list-style:none}
+.nav-links a{padding:10px 24px;border-radius:100px;font-weight:600;font-size:16px;transition:var(--transition)}
+.nav-links a:hover{background:var(--surface-2);color:var(--pink)}
+.nav-links a.active{color:var(--pink)}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.lang-switch{display:inline-flex;background:var(--surface);border-radius:100px;padding:4px;gap:2px;border:1px solid var(--border);width:fit-content}
+.lang-switch button{padding:7px 14px;border-radius:100px;font-size:13px;font-weight:700;color:var(--text-muted);transition:var(--transition);cursor:pointer}
+.lang-switch button:hover{color:var(--text-main)}
+.lang-switch button.active{background:var(--pink);color:#fff !important}
+.menu-toggle{display:none;width:44px;height:44px;border-radius:12px;background:var(--surface);border:1px solid var(--border);flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--text-main);transition:var(--transition);border-radius:2px}
+.menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle.open span:nth-child(2){opacity:0}
+.menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- Mobile menu ---------- */
+.mobile-menu{display:none;position:fixed;inset:0;top:74px;background:var(--bg);z-index:999;padding:24px;flex-direction:column;gap:8px;overflow-y:auto}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:18px 20px;border-radius:var(--radius-sm);font-weight:700;font-size:18px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border)}
+.mobile-menu a:hover{background:var(--pink);color:#fff}
+
+/* ---------- Pages ---------- */
+.page{display:none;animation:fadeIn .5s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:60px 0 100px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-100px;right:-150px;width:520px;height:520px;background:radial-gradient(circle,rgba(236,33,128,.12),transparent 70%);border-radius:50%;z-index:0}
+.hero::after{content:"";position:absolute;bottom:-80px;left:-120px;width:360px;height:360px;background:radial-gradient(circle,rgba(236,33,128,.05),transparent 70%);border-radius:50%;z-index:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);padding:8px 18px;border-radius:100px;font-size:14px;font-weight:700;margin-bottom:24px;border:1px solid var(--border)}
+.hero-badge .dot{width:8px;height:8px;background:var(--pink);border-radius:50%}
+.hero h1{font-family:var(--font-display);font-size:clamp(38px,5vw,68px);line-height:1.05;letter-spacing:-2px;margin-bottom:24px;font-weight:700}
+.hero h1 .accent{color:var(--pink);position:relative;display:inline-block}
+.hero h1 .accent::after{content:"";position:absolute;left:0;bottom:6px;width:100%;height:12px;background:rgba(236,33,128,.18);border-radius:6px;z-index:-1}
+.hero-sub{font-size:19px;color:var(--text-muted);margin-bottom:14px;max-width:540px;font-weight:500}
+.hero-desc{font-size:17px;color:var(--text-muted);margin-bottom:36px;max-width:520px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stat b{font-family:var(--font-display);font-size:32px;display:block;color:var(--pink)}
+.hero-stat span{font-size:14px;color:var(--text-muted);font-weight:600}
+
+/* Hero visual */
+.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:460px;gap:22px}
+.hero-visual::before{content:"";position:absolute;inset:-8% -14%;background:radial-gradient(circle at 50% 45%,rgba(236,33,128,.15),transparent 62%);z-index:0;border-radius:50%}
+.robot-stage{position:relative;width:100%;max-width:380px;filter:drop-shadow(0 28px 45px rgba(0,0,0,.15));z-index:1}
+.robot-svg{width:100%;height:auto;display:block;position:relative;z-index:1}
+
+/* ---------- Hero tags (static chips) ---------- */
+.hero-tags{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.tag-chip{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:12px 22px;font-weight:800;font-size:15px;color:var(--text-main);box-shadow:var(--shadow);transition:var(--transition);cursor:pointer; display:inline-flex; align-items:center;}
+.tag-chip:hover{border-color:var(--pink);color:var(--pink);transform:translateY(-2px); box-shadow: var(--shadow-lg);}
+
+/* Robot Animations */
+@keyframes blinkEye{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.eye-glow{transform-origin:center;animation:blinkEye 6s infinite}
+
+/* ---------- Sections ---------- */
+.section{padding:90px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.section-tag{display:inline-block;background:rgba(236,33,128,.1);color:var(--pink);padding:8px 20px;border-radius:100px;font-size:14px;font-weight:800;margin-bottom:16px;letter-spacing:.3px}
+.section-head h2{font-family:var(--font-display);font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-1px;margin-bottom:16px;font-weight:700}
+.section-head p{font-size:18px;color:var(--text-muted)}
+.section.alt{background:var(--bg-alt)}
+
+/* Advantages */
+.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.adv-card{background:var(--surface);border-radius:var(--radius);padding:32px 26px;transition:var(--transition);border:1px solid var(--border);position:relative;overflow:hidden}
+.adv-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(236,33,128,.55)}
+.adv-icon{width:56px;height:56px;border-radius:16px;background:var(--surface-2);color:var(--pink);display:grid;place-items:center;font-size:26px;margin-bottom:20px;transition:var(--transition)}
+.adv-card:hover .adv-icon{background:var(--pink);color:#fff}
+.adv-card h3{font-size:19px;margin-bottom:8px;font-weight:800}
+.adv-card p{font-size:15px;color:var(--text-muted)}
+
+/* Courses */
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.course-card{background:var(--surface);border-radius:var(--radius);overflow:hidden;transition:var(--transition);border:1px solid var(--border);display:flex;flex-direction:column}
+.course-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(236,33,128,.55)}
+.course-visual{height:210px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8px}
+.course-visual img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;border-radius:10px;transition:transform .45s ease}
+.course-card:hover .course-visual img{transform:scale(1.03)}
+#allCourses{grid-template-columns:repeat(4,1fr);gap:20px}
+#allCourses .course-body{padding:20px}
+#allCourses .course-card h3{font-size:19px}
+#allCourses .course-card p{font-size:14px;margin-bottom:14px}
+.course-visual::before{content:"";position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(236,33,128,.1);border-radius:50%}
+.course-body{padding:26px;flex:1;display:flex;flex-direction:column}
+.course-age{display:inline-flex;align-items:center;gap:6px;background:rgba(236,33,128,.1);color:var(--pink);padding:6px 14px;border-radius:100px;font-size:13px;font-weight:800;width:fit-content;margin-bottom:14px}
+.course-card h3{font-size:22px;margin-bottom:10px;font-weight:800;font-family:var(--font-display)}
+.course-card p{font-size:15px;color:var(--text-muted);margin-bottom:20px;flex:1}
+.course-link{font-weight:800;color:var(--pink);display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.course-link:hover{gap:12px}
+
+/* Projects gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gallery-item{border-radius:var(--radius-sm);overflow:hidden;position:relative;aspect-ratio:3/4;background:var(--surface);cursor:pointer;transition:var(--transition);border:1px solid var(--border)}
+.gallery-item:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(236,33,128,.55)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .45s ease}
+.gallery-item:hover img{transform:scale(1.04)}
+.gallery-item .label{position:absolute;bottom:0;left:0;right:0;padding:24px 16px 14px;background:linear-gradient(transparent,rgba(5,5,10,.92) 45%);color:#fff}
+.gallery-item .label b{display:block;font-weight:800;font-size:15px;margin-bottom:4px}
+.gallery-item .label span{display:block;font-size:13px;color:rgba(255,255,255,.82);line-height:1.35;font-weight:500}
+
+/* About preview */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-visual{border-radius:32px;overflow:hidden;position:relative;max-width:400px;width:100%;margin:0 auto;aspect-ratio:3/4;background:var(--surface);box-shadow:var(--shadow-lg);border:1px solid var(--border)}
+.about-visual img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.about-visual .emoji{font-size:120px;margin-bottom:20px}
+.about-visual h3{font-family:var(--font-display);font-size:28px;font-weight:700}
+.about-text h2{font-family:var(--font-display);font-size:clamp(28px,3.5vw,44px);line-height:1.1;letter-spacing:-1px;margin-bottom:24px;font-weight:700}
+.about-text p{font-size:17px;color:var(--text-muted);margin-bottom:16px}
+.about-list{list-style:none;margin:28px 0 36px;display:flex;flex-direction:column;gap:14px}
+.about-list li{display:flex;align-items:center;gap:14px;font-weight:700;font-size:16px}
+.check{width:28px;height:28px;border-radius:50%;background:rgba(236,33,128,.12);color:var(--pink);display:grid;place-items:center;font-size:14px;flex-shrink:0;font-weight:900}
+
+/* CTA section */
+.cta{background:linear-gradient(135deg,var(--pink),var(--pink-dark));border-radius:32px;padding:70px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;margin:0 24px}
+.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.cta::before{width:300px;height:300px;top:-120px;left:-80px}
+.cta::after{width:240px;height:240px;bottom:-120px;right:-60px}
+.cta-content{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.cta h2{font-family:var(--font-display);font-size:clamp(30px,4vw,48px);margin-bottom:18px;font-weight:700;letter-spacing:-1px}
+.cta p{font-size:19px;margin-bottom:36px;opacity:.95}
+
+/* Footer */
+.footer{background:var(--bg-alt);color:var(--text-main);padding:70px 0 30px;margin-top:90px;border-top:1px solid var(--border)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:50px}
+.footer-brand p{color:var(--text-muted);font-size:15px;margin:20px 0;max-width:280px}
+.footer h4{font-size:15px;text-transform:uppercase;letter-spacing:1px;margin-bottom:22px;color:var(--pink);font-weight:800}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer ul a{color:var(--text-muted);font-size:15px;transition:var(--transition)}
+.footer ul a:hover{color:var(--pink)}
+.socials{display:flex;gap:12px;margin-top:20px}
+.socials a{width:44px;height:44px;border-radius:12px;background:var(--surface);display:grid;place-items:center;font-size:18px;transition:var(--transition);border:1px solid var(--border)}
+.socials a:hover{background:var(--pink);color:#fff;transform:translateY(-3px);border-color:var(--pink)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--text-muted);font-size:14px}
+
+/* ---------- Generic page hero ---------- */
+.page-hero{padding:70px 0 40px;text-align:center;background:linear-gradient(180deg,var(--bg-alt),var(--bg))}
+.page-hero h1{font-family:var(--font-display);font-size:clamp(34px,5vw,58px);letter-spacing:-1.5px;margin-bottom:16px;font-weight:700}
+.page-hero p{font-size:18px;color:var(--text-muted);max-width:620px;margin:0 auto}
+
+/* Course detail */
+.course-detail{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:50px;align-items:start}
+.course-detail > div:first-child{position:sticky;top:100px}
+.course-detail-visual{background:var(--surface);border-radius:var(--radius);aspect-ratio:3/4;width:100%;overflow:hidden;border:1px solid var(--border)}
+.course-detail-visual img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.course-detail h2{font-family:var(--font-display);font-size:34px;margin-bottom:16px;font-weight:700}
+.course-detail h3{font-size:20px;margin:28px 0 12px;font-weight:800}
+.course-detail ul{margin-left:20px;color:var(--text-muted);display:flex;flex-direction:column;gap:8px}
+.breadcrumb{font-size:14px;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--pink);font-weight:700}
+
+/* Filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+.filter-btn{padding:10px 22px;border-radius:100px;background:var(--surface);font-weight:700;font-size:14px;transition:var(--transition);color:var(--text-muted);border:1px solid var(--border)}
+.filter-btn.active,.filter-btn:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+
+/* Forms & Contact Cards */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.contact-card{
+  background:var(--surface);
+  border-radius:var(--radius);
+  padding:28px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  transition:var(--transition);
+  cursor:pointer;
+  border:1px solid var(--border);
+  text-decoration:none;
+  position:relative;
+  z-index:2;
+}
+.contact-card:hover{background:var(--pink);color:#fff;transform:translateX(6px);border-color:var(--pink);box-shadow:var(--shadow-lg)}
+.contact-card:hover .contact-emoji{background:#fff;color:var(--pink)}
+.contact-card:hover span{opacity:1;color:#fff}
+.contact-emoji{width:54px;height:54px;border-radius:14px;background:var(--surface-2);color:var(--pink);display:grid;place-items:center;font-size:24px;flex-shrink:0;transition:var(--transition)}
+.contact-card b{display:block;font-size:16px}
+.contact-card span{font-size:14px;opacity:.75;transition:var(--transition)}
+
+.form{background:var(--surface);border-radius:var(--radius);padding:38px;border:1px solid var(--border)}
+.form h3{font-size:24px;margin-bottom:8px;font-weight:800}
+.form > p{color:var(--text-muted);margin-bottom:28px;font-size:15px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;padding:14px 18px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text-main);font-family:inherit;font-size:15px;transition:var(--transition);outline:none;}
+.field select option{background:var(--surface);color:var(--text-main)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink)}
+.form .btn{width:100%;margin-top:10px}
+.form-success{display:none;text-align:center;padding:30px}
+.form-success.show{display:block}
+.form-success .big{font-size:60px;margin-bottom:16px}
+.form-success h3{color:var(--pink);margin-bottom:10px}
+.form-success p{color:var(--text-muted)}
+
+/* Info blocks */
+.info-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.info-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:var(--transition)}
+.info-block:hover{box-shadow:var(--shadow);transform:translateY(-4px);border-color:rgba(236,33,128,.55)}
+.info-block .num{font-family:var(--font-display);font-size:44px;color:var(--pink);font-weight:700;margin-bottom:12px;line-height:1}
+.info-block h3{font-size:19px;margin-bottom:10px;font-weight:800}
+.info-block p{font-size:15px;color:var(--text-muted)}
+
+/* For Schools */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.two-col h2{font-family:var(--font-display);font-size:clamp(28px,3.5vw,42px);line-height:1.1;letter-spacing:-1px;margin-bottom:20px;font-weight:700}
+.two-col p{font-size:17px;color:var(--text-muted);margin-bottom:16px}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.feature-list li{display:flex;gap:14px;align-items:flex-start;font-size:16px}
+.feature-list .check{margin-top:2px}
+.feature-list b{display:block;margin-bottom:2px}
+.feature-list span{color:var(--text-muted);font-size:15px}
+.visual-block{background:linear-gradient(135deg,var(--surface-2),var(--surface));border-radius:32px;min-height:400px;display:grid;place-items:center;color:var(--text-main);text-align:center;padding:40px;position:relative;overflow:hidden;border:1px solid var(--border)}
+.visual-block::before{content:"";position:absolute;width:200px;height:200px;background:rgba(236,33,128,.15);border-radius:50%;top:-60px;right:-60px;filter:blur(40px)}
+.visual-block .emoji{font-size:100px;margin-bottom:20px;position:relative;z-index:1}
+.visual-block h3{font-family:var(--font-display);font-size:26px;position:relative;z-index:1}
+
+/* Modal (общий для проектов и тегов) */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:2000;padding:20px;backdrop-filter:blur(6px)}
+.modal.open{display:grid}
+.modal-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);max-width:520px;width:100%;padding:40px;position:relative;animation:fadeIn .3s; text-align:center;}
+.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--surface-2);color:var(--text-main);font-size:20px;display:grid;place-items:center;transition:var(--transition)}
+.modal-close:hover{background:var(--pink);color:#fff}
+.modal-card .tag-icon { font-size: 70px; margin-bottom: 20px; display: inline-block; }
+.modal-card h3 { font-family: var(--font-display); font-size: 28px; margin-bottom: 12px; }
+.modal-card p { color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+.modal-card .btn { margin-top: 24px; }
+
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);transition:var(--transition);overflow:hidden}
+.faq-item[open]{border-color:rgba(236,33,128,.55);box-shadow:var(--shadow)}
+.faq-item summary{padding:22px 26px;font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:24px;line-height:1;color:var(--pink);font-weight:700;transition:transform .25s ease;flex-shrink:0}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item .faq-a{padding:0 26px 22px;color:var(--text-muted);font-size:15px;line-height:1.65}
+
+/* Floating Telegram button */
+.tg-fab{position:fixed;right:24px;bottom:24px;z-index:950;display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;padding:14px 22px;border-radius:100px;font-weight:800;font-size:15px;box-shadow:0 12px 30px rgba(236,33,128,.45);transition:var(--transition)}
+.tg-fab:hover{background:var(--pink-dark);transform:translateY(-3px);box-shadow:0 16px 36px rgba(236,33,128,.6)}
+@media(max-width:640px){.tg-fab{right:16px;bottom:16px;padding:12px 18px;font-size:14px}}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* Responsive */
+@media(max-width:1024px){
+  .hero-grid,.about-grid,.course-detail,.contact-grid,.two-col{grid-template-columns:1fr;gap:40px}
+  .adv-grid{grid-template-columns:repeat(2,1fr)}
+  .course-grid,#allCourses{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .nav-actions .btn{display:none}
+  .menu-toggle{display:flex}
+  .course-detail > div:first-child{position:static;max-width:380px;margin:0 auto;width:100%}
+  .info-blocks{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .section{padding:60px 0}
+  .adv-grid,.course-grid,#allCourses{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas .btn{width:100%}
+  .hero-stats{gap:24px}
+  .footer-grid{grid-template-columns:1fr}
+  .cta{padding:50px 24px;margin:0 12px}
+  .form{padding:26px}
+  .container{padding:0 18px}
+  .hero-tags{gap:8px; flex-direction:column; width:100%;}
+  .tag-chip{padding:12px 20px;font-size:14px; width: 100%; justify-content: center;}
+  .nav-actions { gap: 8px; }
+  .lang-switch button { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container nav">
+    <a href="#" class="brand" onclick="nav('home');return false;">
+      <img src="images/logo.png" alt="KidsRoboLab">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" data-nav="courses" onclick="nav('courses');return false;" data-i18n="nav_courses">Курси</a></li>
+      <li><a href="#" data-nav="about" onclick="nav('about');return false;" data-i18n="nav_about">Про нас</a></li>
+      <li><a href="#" data-nav="schools" onclick="nav('schools');return false;" data-i18n="nav_schools">Для шкіл</a></li>
+      <li><a href="#" data-nav="contacts" onclick="nav('contacts');return false;" data-i18n="nav_contacts">Контакти</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Змінити тему">🌙</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="nav('contacts')" data-i18n="nav_cta">Записатися на пробне</button>
+      <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="nav('courses');return false;"><span data-i18n="nav_courses">Курси</span> <span>→</span></a>
+  <a href="#" onclick="nav('about');return false;"><span data-i18n="nav_about">Про нас</span> <span>→</span></a>
+  <a href="#" onclick="nav('schools');return false;"><span data-i18n="nav_schools">Для шкіл</span> <span>→</span></a>
+  <a href="#" onclick="nav('contacts');return false;"><span data-i18n="nav_contacts">Контакти</span> <span>→</span></a>
+  <a href="#" onclick="nav('contacts');return false;" style="background:var(--pink);color:#fff;"><span data-i18n="nav_cta">Записатися на пробне</span> <span>→</span></a>
+</div>
+
+<!-- ================= HOME ================= -->
+<main id="page-home" class="page active">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge"><span class="dot"></span> <span data-i18n="hero_badge">Київ · 4–11 років</span></div>
+        <h1 data-i18n="hero_title">Майбутнє починається з <span class="accent">маленьких ідей!</span></h1>
+        <p class="hero-sub" data-i18n="hero_sub">KidsRoboLab - школа робототехніки та програмування для дітей від 4 до 11 років.</p>
+        <p class="hero-desc" data-i18n="hero_desc">Навчаємо створювати, програмувати та мислити творчо через гру і практику.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-primary btn-lg" onclick="nav('contacts')" data-i18n="hero_cta1">Записатися на пробне заняття</button>
+          <button type="button" class="btn btn-secondary btn-lg" onclick="nav('school-request')">Залишити заявку для шкіл</button>
+          <button type="button" class="btn btn-outline btn-lg" onclick="nav('courses')" data-i18n="hero_cta2">Дізнатися більше</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>4–11</b><span data-i18n="hero_stat1">років</span></div>
+          <div class="hero-stat"><b>100%</b><span data-i18n="hero_stat2">практика</span></div>
+          <div class="hero-stat"><b data-i18n="hero_stat3_b">Онлайн / Офлайн</b><span data-i18n="hero_stat3">формати</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="robot-stage">
+          <!-- LEGO-STYLE ROBOT SVG (PINK / WHITE / DARK) -->
+          <svg class="robot-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="whiteGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#D6D6DD"/>
+              </linearGradient>
+              <linearGradient id="pinkGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF4DA6"/>
+                <stop offset="100%" stop-color="#D81B73"/>
+              </linearGradient>
+              <linearGradient id="studGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF6BB4"/>
+                <stop offset="100%" stop-color="#E5237F"/>
+              </linearGradient>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.25"/>
+              </filter>
+            </defs>
+
+            <!-- Антенна -->
+            <rect x="140" y="20" width="20" height="20" rx="4" fill="url(#pinkGrad)"/>
+            <rect x="145" y="10" width="10" height="10" rx="2" fill="#1A1A22"/>
+            <rect x="130" y="40" width="40" height="8" rx="4" fill="#1A1A22"/>
+            <rect x="148" y="48" width="4" height="12" fill="#1A1A22"/>
+
+            <!-- LEGO-шипы на голове -->
+            <g stroke="#A8125A" stroke-width="1.5">
+              <rect x="80" y="30" width="32" height="18" rx="5" fill="url(#studGrad)"/>
+              <ellipse cx="96" cy="30" rx="16" ry="5.5" fill="#FF7FC0"/>
+              <rect x="188" y="30" width="32" height="18" rx="5" fill="url(#studGrad)"/>
+              <ellipse cx="204" cy="30" rx="16" ry="5.5" fill="#FF7FC0"/>
+            </g>
+
+            <!-- Голова (LEGO-кирпич) -->
+            <path d="M 60 60 Q 60 40 150 40 Q 240 40 240 60 L 240 130 Q 240 150 150 150 Q 60 150 60 130 Z" fill="url(#pinkGrad)" stroke="#A8125A" stroke-width="2" filter="url(#softShadow)"/>
+            <path d="M 150 40 Q 240 40 240 60 L 240 130 Q 240 150 150 150" fill="none" stroke="#FF8FC6" stroke-width="2" opacity="0.55"/>
+            <path d="M 63 135 Q 150 152 237 135" fill="none" stroke="#A8125A" stroke-width="1.5" opacity="0.5"/>
+
+            <!-- Боковые панели головы -->
+            <rect x="55" y="70" width="15" height="50" rx="6" fill="#1A1A22"/>
+            <rect x="230" y="70" width="15" height="50" rx="6" fill="#1A1A22"/>
+
+            <!-- Экран (лицо) -->
+            <rect x="80" y="70" width="140" height="50" rx="10" fill="#101018" stroke="#2E2E3C" stroke-width="1.5"/>
+
+            <!-- Глаза -->
+            <g class="eye-glow">
+              <circle cx="115" cy="95" r="16" fill="url(#pinkGrad)"/>
+              <circle cx="185" cy="95" r="16" fill="url(#pinkGrad)"/>
+              <circle cx="112" cy="92" r="4" fill="#FFFFFF"/>
+              <circle cx="182" cy="92" r="4" fill="#FFFFFF"/>
+            </g>
+
+            <!-- Улыбка -->
+            <path d="M 130 110 Q 150 125 170 110" stroke="url(#pinkGrad)" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+            <!-- Шея -->
+            <rect x="135" y="148" width="30" height="12" fill="#1A1A22"/>
+            <rect x="125" y="158" width="50" height="8" rx="4" fill="#1A1A22"/>
+
+            <!-- Тело -->
+            <rect x="70" y="166" width="160" height="90" rx="15" fill="url(#whiteGrad)" stroke="#B4B4BE" stroke-width="2" filter="url(#softShadow)"/>
+            <line x1="110" y1="174" x2="110" y2="248" stroke="#C6C6D0" stroke-width="1.5" opacity="0.8"/>
+            <line x1="190" y1="174" x2="190" y2="248" stroke="#C6C6D0" stroke-width="1.5" opacity="0.8"/>
+
+            <!-- Боковые панели -->
+            <rect x="63" y="180" width="12" height="50" rx="4" fill="#1A1A22"/>
+            <rect x="225" y="180" width="12" height="50" rx="4" fill="#1A1A22"/>
+
+            <!-- Круглый порт на груди -->
+            <circle cx="150" cy="210" r="28" fill="#F4F4F7" stroke="#BFBFC9" stroke-width="4"/>
+            <circle cx="150" cy="210" r="18" fill="#1A1A22" stroke="#3A3A48" stroke-width="2"/>
+            <circle cx="150" cy="210" r="12" fill="url(#pinkGrad)"/>
+
+            <!-- Левая рука -->
+            <path d="M 70 180 L 40 200 L 40 230" fill="none" stroke="#1A1A22" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="25" y="220" width="20" height="20" rx="4" fill="#1A1A22" stroke="#3A3A48" stroke-width="2"/>
+            <rect x="20" y="240" width="30" height="10" rx="4" fill="url(#pinkGrad)"/>
+
+            <!-- Правая рука -->
+            <g>
+              <path d="M 230 180 L 260 200 L 260 230" fill="none" stroke="#1A1A22" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="255" y="220" width="20" height="20" rx="4" fill="#1A1A22" stroke="#3A3A48" stroke-width="2"/>
+              <rect x="250" y="240" width="30" height="10" rx="4" fill="url(#pinkGrad)"/>
+              <line x1="270" y1="240" x2="270" y2="100" stroke="#1A1A22" stroke-width="4"/>
+              <path d="M 270 40 Q 310 40 310 80 Q 310 120 270 120 Q 230 120 230 80 Q 230 40 270 40 Z" fill="url(#pinkGrad)" filter="url(#softShadow)"/>
+              <path d="M 270 120 L 260 130 L 280 130 Z" fill="url(#pinkGrad)"/>
+              <rect x="250" y="80" width="10" height="6" fill="#FFFFFF" opacity="0.9"/>
+              <rect x="280" y="80" width="10" height="6" fill="#FFFFFF" opacity="0.9"/>
+            </g>
+
+            <!-- Гусеницы -->
+            <rect x="30" y="280" width="90" height="40" rx="15" fill="#1A1A22"/>
+            <rect x="35" y="285" width="80" height="30" rx="10" fill="#EFEFf4"/>
+            <line x1="40" y1="300" x2="110" y2="300" stroke="#1A1A22" stroke-width="6" stroke-dasharray="8 4"/>
+            <circle cx="55" cy="300" r="10" fill="#1A1A22"/>
+            <circle cx="95" cy="300" r="10" fill="#1A1A22"/>
+            <circle cx="55" cy="300" r="4" fill="url(#pinkGrad)"/>
+            <circle cx="95" cy="300" r="4" fill="url(#pinkGrad)"/>
+
+            <rect x="180" y="280" width="90" height="40" rx="15" fill="#1A1A22"/>
+            <rect x="185" y="285" width="80" height="30" rx="10" fill="#EFEFf4"/>
+            <line x1="190" y1="300" x2="260" y2="300" stroke="#1A1A22" stroke-width="6" stroke-dasharray="8 4"/>
+            <circle cx="205" cy="300" r="10" fill="#1A1A22"/>
+            <circle cx="245" cy="300" r="10" fill="#1A1A22"/>
+            <circle cx="205" cy="300" r="4" fill="url(#pinkGrad)"/>
+            <circle cx="245" cy="300" r="4" fill="url(#pinkGrad)"/>
+
+            <!-- Соединительная база -->
+            <rect x="70" y="256" width="160" height="30" fill="url(#whiteGrad)" stroke="#B4B4BE" stroke-width="2"/>
+            <rect x="80" y="266" width="140" height="10" fill="#1A1A22"/>
+          </svg>
+        </div>
+        
+        <!-- Теги-чипы (кликабельные) -->
+        <div class="hero-tags">
+          <button type="button" class="tag-chip" onclick="openTagModal('tag1')"><span data-i18n="tag1">🔧 Робототехніка</span></button>
+          <button type="button" class="tag-chip" onclick="openTagModal('tag2')"><span data-i18n="tag2">💻 Програмування</span></button>
+          <button type="button" class="tag-chip" onclick="openTagModal('tag3')"><span data-i18n="tag3">🎨 Творчість</span></button>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="adv_tag">Переваги</span>
+        <h2 data-i18n="adv_title">Чому батьки обирають нас</h2>
+        <p data-i18n="adv_sub">Ми створили середовище, де діти вчаться із задоволенням</p>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-card"><div class="adv-icon">🎂</div><h3 data-i18n="adv1_t">4–11 років</h3><p data-i18n="adv1_d">Навчання, адаптоване для дітей молодшого та середнього шкільного віку.</p></div>
+        <div class="adv-card"><div class="adv-icon">🛠️</div><h3 data-i18n="adv2_t">Практика</h3><p data-i18n="adv2_d">Діти створюють власні проєкти - від перших конструкцій до програм.</p></div>
+        <div class="adv-card"><div class="adv-icon">🌐</div><h3 data-i18n="adv3_t">Онлайн та офлайн</h3><p data-i18n="adv3_d">Зручні формати навчання: у класі чи вдома біля екрана.</p></div>
+        <div class="adv-card"><div class="adv-icon">👥</div><h3 data-i18n="adv4_t">Групові та індивідуальні</h3><p data-i18n="adv4_d">Формати під різні цілі: командна робота або персональний темп.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="crs_tag">Напрямки</span>
+        <h2 data-i18n="crs_title">Наші курси</h2>
+        <p data-i18n="crs_sub">Обирайте напрямок, що найбільше зацікавить вашу дитину</p>
+      </div>
+      <div class="course-grid" id="homeCourses"></div>
+      <div style="text-align:center;margin-top:44px;">
+        <button type="button" class="btn btn-secondary btn-lg" onclick="nav('courses')" data-i18n="crs_all">Усі курси</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section alt">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <img src="images/team.jpg" alt="KidsRoboLab заняття з дітьми" loading="lazy">
+      </div>
+      <div class="about-text">
+        <span class="section-tag" data-i18n="abt_tag">Про нас</span>
+        <h2 data-i18n="abt_title">Більше ніж школа - простір для маленьких винахідників.</h2>
+        <p data-i18n="abt_desc">KidsRoboLab - це школа робототехніки та програмування для дітей. Ми навчаємо через гру, практику та творчість, допомагаючи розвивати логіку, креативність і технічне мислення.</p>
+        <ul class="about-list">
+          <li><span class="check">✓</span> <span data-i18n="abt_l1">Практичне навчання через власні проєкти</span></li>
+          <li><span class="check">✓</span> <span data-i18n="abt_l2">Творчий підхід та розвиток уяви</span></li>
+          <li><span class="check">✓</span> <span data-i18n="abt_l3">Сучасні технології та інструменти</span></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-lg" onclick="nav('about')" data-i18n="abt_btn">Дізнатися більше</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="faq_tag">Питання</span>
+        <h2 data-i18n="faq_title">Часті запитання</h2>
+        <p data-i18n="faq_sub">Коротко про формат занять, обладнання та запис</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-i18n="faq1_q">Чи потрібна попередня підготовка для вступу?</summary>
+          <div class="faq-a" data-i18n="faq1_a">Ні, жодної підготовки не потрібно. Ми починаємо з базових речей і поступово ускладнюємо проєкти відповідно до віку дитини (4–11 років).</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq2_q">Яке обладнання використовується на заняттях?</summary>
+          <div class="faq-a" data-i18n="faq2_a">Ми працюємо з наборами LEGO Education (WeDo 2.0) та ноутбуками. Для виїзних офлайн-занять у школах і садочках усе обладнання привозимо з собою.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq3_q">У яких форматах проходять заняття?</summary>
+          <div class="faq-a" data-i18n="faq3_a">Є онлайн-заняття (групові та індивідуальні, можна записатися на пробне) та офлайн-заняття на виїзд у приватних школах, садочках і таборах Києва.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq4_q">Якою мовою проходить навчання?</summary>
+          <div class="faq-a" data-i18n="faq4_a">Навчання проходить українською мовою у дружній та підтримуючій атмосфері.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="cta">
+      <div class="cta-content">
+        <h2 data-i18n="cta_title">Готові до нових відкриттів?</h2>
+        <p data-i18n="cta_desc">Запишіть дитину на пробне заняття та відкрийте для неї світ технологій!</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://t.me/kidsrobolab" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg" data-i18n="cta_btn">Написати в Telegram</a>
+          <button type="button" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,.55);" onclick="nav('contacts')" data-i18n="hero_cta1">Записатися на пробне заняття</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= COURSES ================= -->
+<main id="page-courses" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="crs_h1">Наші курси</h1>
+      <p data-i18n="crs_p">Напрямки навчання для дітей 4–11 років. Обирайте те, що до душі вашій дитині.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="course-grid" id="allCourses"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= COURSE DETAIL ================= -->
+<main id="page-course-detail" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" onclick="nav('courses');return false;" data-i18n="nav_courses">Курси</a> / <span id="cd-breadcrumb">-</span></div>
+      <div class="course-detail">
+        <div>
+          <div class="course-detail-visual" id="cd-emoji">🤖</div>
+          <div style="margin-top:24px;text-align:center;">
+            <button type="button" class="btn btn-primary btn-lg" onclick="nav('contacts')" data-i18n="cd_cta">Записатися на пробне</button>
+          </div>
+        </div>
+        <div>
+          <span class="course-age" id="cd-age">4–6 років</span>
+          <h2 id="cd-title">Назва курсу</h2>
+          <p style="color:var(--text-muted);font-size:17px;" id="cd-desc">Опис курсу.</p>
+          <h3 data-i18n="cd_learn">Що вивчає дитина</h3>
+          <ul id="cd-learn"><li>-</li></ul>
+          <h3 data-i18n="cd_create">Що створює дитина</h3>
+          <ul id="cd-create"><li>-</li></ul>
+          <h3 data-i18n="cd_how">Як проходять заняття</h3>
+          <p style="color:var(--text-muted);" id="cd-how">-</p>
+          <h3 data-i18n="cd_proj">Приклади проєктів</h3>
+          <ul id="cd-projects"><li>-</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= ABOUT ================= -->
+<main id="page-about" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="abt_h1">Про KidsRoboLab</h1>
+      <p data-i18n="abt_p">Школа робототехніки та програмування для дітей у Києві.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <span class="section-tag" data-i18n="abt_phil">Наша філософія</span>
+        <h2 data-i18n="abt_h2">Навчаємо через гру, практику та творчість</h2>
+        <p data-i18n="abt_p1">KidsRoboLab - це школа робототехніки та програмування для дітей. Ми навчаємо дітей через гру, практику та творчість, допомагаючи розвивати логіку, креативність і технічне мислення.</p>
+        <p data-i18n="abt_p2">Наші учні створюють власні конструкції, вивчають механіку, робототехніку та програмування, відкриваючи для себе світ сучасних технологій.</p>
+      </div>
+      <div class="visual-block">
+        <div>
+          <div class="emoji">🧠</div>
+          <h3 data-i18n="abt_v2">Логіка · Креативність · Технології</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><span class="section-tag" data-i18n="val_tag">Наші цінності</span><h2 data-i18n="val_h2">Що робить нас особливими</h2></div>
+      <div class="info-blocks">
+        <div class="info-block"><div class="num">01</div><h3 data-i18n="val1_t">Практичне навчання</h3><p data-i18n="val1_d">Кожне заняття - це реальна практика та створення власного проєкту.</p></div>
+        <div class="info-block"><div class="num">02</div><h3 data-i18n="val2_t">Творчість</h3><p data-i18n="val2_d">Ми заохочуємо експерименти та нестандартні рішення.</p></div>
+        <div class="info-block"><div class="num">03</div><h3 data-i18n="val3_t">Сучасні технології</h3><p data-i18n="val3_d">Діти знайомляться з інструментами, що використовують інженери.</p></div>
+        <div class="info-block"><div class="num">04</div><h3 data-i18n="val4_t">Досягнення учнів</h3><p data-i18n="val4_d">Портфоліо реальних робіт - привід пишатися та рости.</p></div>
+        <div class="info-block"><div class="num">05</div><h3 data-i18n="val5_t">Репутація</h3><p data-i18n="val5_d">Прозорість, відкритість та довіра батьків.</p></div>
+        <div class="info-block"><div class="num">06</div><h3 data-i18n="val6_t">Команда</h3><p data-i18n="val6_d">Педагоги, які люблять технології та дітей.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= SCHOOLS ================= -->
+<main id="page-schools" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="sch_h1">Для шкіл</h1>
+      <p data-i18n="sch_p">Освітні воркшопи KidsRoboLab на території вашого закладу.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <span class="section-tag" data-i18n="sch_tag">Партнерство</span>
+        <h2 data-i18n="sch_h2">Приводимо сучасні технології до вашої школи</h2>
+        <p data-i18n="sch_p1">KidsRoboLab проводить виїзні освітні активності з робототехніки та програмування для учнів початкової школи.</p>
+        <p data-i18n="sch_p2">Ми беремо на себе підготовку, обладнання та проведення занять - вам залишається лише обрати дату.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span><div><b data-i18n="sch_f1_t">Готові програми</b><span data-i18n="sch_f1_d">Адаптовані під вік та рівень учнів.</span></div></li>
+          <li><span class="check">✓</span><div><b data-i18n="sch_f2_t">Обладнання з собою</b><span data-i18n="sch_f2_d">Привозимо все необхідне.</span></div></li>
+          <li><span class="check">✓</span><div><b data-i18n="sch_f3_t">Досвідчені викладачі</b><span data-i18n="sch_f3_d">Працюють з дітьми щодня.</span></div></li>
+          <li><span class="check">✓</span><div><b data-i18n="sch_f4_t">Практичний результат</b><span data-i18n="sch_f4_d">Кожна дитина створює проєкт.</span></div></li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <img src="images/schools.jpg" alt="KidsRoboLab воркшопи у школах" loading="lazy">
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><span class="section-tag" data-i18n="sch_how">Як це працює</span><h2 data-i18n="sch_steps">Три простих кроки</h2></div>
+      <div class="info-blocks">
+        <div class="info-block"><div class="num">01</div><h3 data-i18n="sch_s1_t">Заявка</h3><p data-i18n="sch_s1_d">Ви залишаєте заявку через Telegram або форму.</p></div>
+        <div class="info-block"><div class="num">02</div><h3 data-i18n="sch_s2_t">Узгодження</h3><p data-i18n="sch_s2_d">Ми обираємо формат, дату та програму заходу.</p></div>
+        <div class="info-block"><div class="num">03</div><h3 data-i18n="sch_s3_t">Проведення</h3><p data-i18n="sch_s3_d">Приїжджаємо з обладнанням та проводимо заняття.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:44px;">
+        <button type="button" class="btn btn-primary btn-lg" onclick="nav('school-request')">Залишити заявку для шкіл</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= SCHOOL REQUEST ================= -->
+<main id="page-school-request" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" onclick="nav('schools');return false;">Для шкіл</a> / <span>Заявка для шкіл</span></div>
+      <h1>Заявка для шкіл</h1>
+      <p>Залиште контакти вашого закладу - ми узгодимо дату, формат та програму воркшопу.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:620px;">
+      <div class="form">
+        <div id="schoolFormWrap">
+          <h3>Запис для школи або садочка</h3>
+          <p>Заповніть форму - ми зв'яжемося з вами найближчим часом.</p>
+          <form id="schoolForm" onsubmit="submitSchoolFormToTelegram(event)">
+            <div class="field">
+              <label>Ім'я *</label>
+              <input type="text" id="schoolName" required placeholder="Ваше ім'я">
+            </div>
+            <div class="field">
+              <label>Який клас</label>
+              <input type="text" id="schoolGrade">
+            </div>
+            <div class="field">
+              <label>Контакт (Telegram / телефон) *</label>
+              <input type="text" id="schoolContact" required placeholder="@username або +380...">
+            </div>
+            <button type="submit" class="btn btn-primary">Надіслати заявку</button>
+          </form>
+        </div>
+        <div class="form-success" id="schoolFormSuccess">
+          <div class="big">🏫</div>
+          <h3>Дякуємо за заявку!</h3>
+          <p>Ми отримали запит від вашої школи та зв'яжемося з вами найближчим часом.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CONTACTS ================= -->
+<main id="page-contacts" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="cnt_h1">Контакти</h1>
+      <p data-i18n="cnt_p">Зв'яжіться з нами зручним способом - ми відповімо швидко.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <a href="https://t.me/kidsrobolab" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-emoji">✈️</div>
+          <div><b>Telegram</b><span data-i18n="cnt_tg">@kidsrobolab · Основний канал</span></div>
+        </a>
+        <a href="https://ig.me/m/kids_robolab" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-emoji">📷</div>
+          <div><b>Instagram</b><span>@kids_robolab</span></div>
+        </a>
+        <div class="contact-card" style="cursor:default">
+          <div class="contact-emoji">📍</div>
+          <div><b data-i18n="cnt_loc_t">Локація</b><span data-i18n="cnt_loc_d">Київ, Україна</span></div>
+        </div>
+        <div class="contact-card" style="cursor:default">
+          <div class="contact-emoji">🕐</div>
+          <div><b data-i18n="cnt_sch_t">Графік</b><span data-i18n="cnt_sch_d">Пн–Сб · за попереднім записом</span></div>
+        </div>
+      </div>
+      <div class="form">
+        <div id="contactFormWrap">
+          <h3 data-i18n="frm_h3">Записатися на пробне заняття</h3>
+          <p data-i18n="frm_p">Заповніть форму - ми зв'яжемося з вами найближчим часом.</p>
+          <form id="trialForm" onsubmit="submitFormToTelegram(event)">
+            <div class="field">
+              <label data-i18n="frm_l1">Ім'я батьків *</label>
+              <input type="text" id="parentName" required data-i18n-ph="frm_ph1" placeholder="Ваше ім'я">
+            </div>
+            <div class="field">
+              <label data-i18n="frm_l2">Вік дитини *</label>
+              <select id="childAge" required>
+                <option value="" data-i18n="frm_opt">Оберіть вік</option>
+                <option data-i18n="frm_age4">4 роки</option><option data-i18n="frm_age5">5 років</option><option data-i18n="frm_age6">6 років</option>
+                <option data-i18n="frm_age7">7 років</option><option data-i18n="frm_age8">8 років</option><option data-i18n="frm_age9">9 років</option>
+                <option data-i18n="frm_age10">10 років</option><option data-i18n="frm_age11">11 років</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="frm_l3">Цікавить курс</label>
+              <select id="courseName">
+                <option data-i18n="frm_c1">Робототехніка</option>
+                <option data-i18n="frm_c2">Програмування</option>
+                <option data-i18n="frm_c3">Інженерія та STEM</option>
+                <option value="Для шкіл (воркшоп / співпраця)">Для шкіл (воркшоп / співпраця)</option>
+                <option data-i18n="frm_c4">Інше</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="frm_l5">Контакт (Telegram / телефон) *</label>
+              <input type="text" id="userContact" required placeholder="@username або +380...">
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="frm_btn">Надіслати заявку</button>
+          </form>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <div class="big">🎉</div>
+          <h3 data-i18n="frm_ok_t">Дякуємо за заявку!</h3>
+          <p data-i18n="frm_ok_d">Ми отримали вашу заявку та зв'яжемося з вами найближчим часом.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="brand" onclick="nav('home');return false;">
+          <img src="images/logo.png" alt="KidsRoboLab" style="height:50px;">
+        </a>
+        <p data-i18n="ftr_desc">Школа робототехніки та програмування для дітей 4–11 років. Київ, Україна.</p>
+        <div class="socials">
+          <a href="https://t.me/kidsrobolab" target="_blank" rel="noopener noreferrer" aria-label="Telegram">✈️</a>
+          <a href="https://ig.me/m/kids_robolab" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="ftr_nav">Навігація</h4>
+        <ul>
+          <li><a href="#" onclick="nav('home');return false;" data-i18n="ftr_home">Головна</a></li>
+          <li><a href="#" onclick="nav('courses');return false;" data-i18n="nav_courses">Курси</a></li>
+          <li><a href="#" onclick="nav('about');return false;" data-i18n="nav_about">Про нас</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ftr_info">Інформація</h4>
+        <ul>
+          <li><a href="#" onclick="nav('schools');return false;" data-i18n="nav_schools">Для шкіл</a></li>
+          <li><a href="#" onclick="nav('contacts');return false;" data-i18n="nav_contacts">Контакти</a></li>
+          <li><a href="#" onclick="nav('contacts');return false;" data-i18n="ftr_trial">Пробне заняття</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ftr_cont">Контакти</h4>
+        <ul>
+          <li><a href="https://t.me/kidsrobolab" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="https://ig.me/m/kids_robolab" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li data-i18n="cnt_loc_d">Київ, Україна</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KidsRoboLab. <span data-i18n="ftr_rights">Усі права захищені.</span></span>
+      <span data-i18n="ftr_made">Зроблено з 💖 для маленьких винахідників</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODAL (ПРОЕКТЫ И ТЕГИ) ================= -->
+<div class="modal" id="infoModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card" style="text-align: center;">
+    <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+    
+    <!-- Контент для проектов -->
+    <div id="modalProjectContent">
+      <img id="m-img" src="" alt="" style="max-width:100%;max-height:60vh;width:auto;margin:0 auto 18px;object-fit:contain;border-radius:14px;">
+      <h3 style="font-size:26px;margin-bottom:12px;font-family:var(--font-display);" id="m-title">Проєкт</h3>
+      <p style="color:var(--text-muted);margin-bottom:8px;" id="m-desc">Опис</p>
+    </div>
+
+    <!-- Контент для тегов -->
+    <div id="modalTagContent" style="display: none;">
+      <div class="tag-icon" id="tag-modal-icon">🔧</div>
+      <h3 id="tag-modal-title" style="font-size:26px;margin-bottom:12px;font-family:var(--font-display);">Робототехніка</h3>
+      <p id="tag-modal-desc" style="color:var(--text-muted);margin-bottom:24px;">Опис</p>
+      <button type="button" class="btn btn-primary" onclick="closeModal(); nav('courses');" data-i18n="tag_modal_btn">Перейти до курсів</button>
+    </div>
+  </div>
+</div>
+
+<a href="https://t.me/kidsrobolab" target="_blank" rel="noopener noreferrer" class="tg-fab" aria-label="Telegram">✈️ <span data-i18n="tg_fab">Telegram</span></a>
+
+<script>
+/* =========================================================
+   1. ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ
+   ========================================================= */
+const themeBtn = document.getElementById('themeBtn');
+const currentTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', currentTheme);
+updateThemeIcon(currentTheme);
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  updateThemeIcon(next);
+}
+
+function updateThemeIcon(theme) {
+  if (themeBtn) {
+    themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+}
+
+/* =========================================================
+   2. DICTIONARY (UA / EN)
+   ========================================================= */
+const dict = {
+  uk: {
+    page_title: "KidsRoboLab - Школа робототехніки та програмування | Київ",
+    nav_courses:"Курси", nav_about:"Про нас", nav_projects:"Наші роботи", nav_schools:"Для шкіл", nav_contacts:"Контакти", nav_cta:"Записатися на пробне",
+    hero_badge:"Київ · 4–11 років",
+    hero_title:"Майбутнє починається з <span class='accent'>маленьких ідей!</span>",
+    hero_sub:"KidsRoboLab - школа робототехніки та програмування для дітей від 4 до 11 років.",
+    hero_desc:"Навчаємо створювати, програмувати та мислити творчо через гру і практику.",
+    hero_cta1:"Записатися на пробне заняття", hero_cta2:"Дізнатися більше",
+    hero_stat1:"років", hero_stat2:"практика", hero_stat3_b:"Онлайн / Офлайн", hero_stat3:"формати",
+    tag1:"🔧 Робототехніка", tag2:"💻 Програмування", tag3:"🎨 Творчість",
+    
+    tag1_title:"Робототехніка", tag1_desc:"Діти вчаться конструювати роботів, розуміти механіку та сенсори. Практика з LEGO та сучасними наборами.",
+    tag2_title:"Програмування", tag2_desc:"Візуальне програмування (Scratch), створення власних ігор, анімацій та перших алгоритмів.",
+    tag3_title:"Творчість", tag3_desc:"Розвиток креативності, створення арт-об'єктів, іграшок та поєднання мистецтва з технологіями.",
+    tag_modal_btn:"Перейти до курсів",
+
+    adv_tag:"Переваги", adv_title:"Чому батьки обирають нас", adv_sub:"Ми створили середовище, де діти вчаться із задоволенням",
+    adv1_t:"4–11 років", adv1_d:"Навчання, адаптоване для дітей молодшого та середнього шкільного віку.",
+    adv2_t:"Практика", adv2_d:"Діти створюють власні проєкти - від перших конструкцій до програм.",
+    adv3_t:"Онлайн та офлайн", adv3_d:"Зручні формати навчання: у класі чи вдома біля екрана.",
+    adv4_t:"Групові та індивідуальні", adv4_d:"Формати під різні цілі: командна робота або персональний темп.",
+    
+    crs_tag:"Напрямки", crs_title:"Наші курси", crs_sub:"Обирайте напрямок, що найбільше зацікавить вашу дитину", crs_all:"Усі курси",
+    crs_h1:"Наші курси", crs_p:"Напрямки навчання для дітей 4–11 років. Обирайте те, що до душі вашій дитині.",
+    crs_cta_t:"Не впевнені, що обрати?", crs_cta_d:"Запишіться на пробне заняття - ми допоможемо підібрати напрямок.", crs_cta_b:"Записатися",
+    
+    prj_tag:"Портфоліо", prj_title:"Наші роботи", prj_sub:"Реальні проєкти наших учнів", prj_note:"📌 Місце для реальних фото робіт учнів", prj_all:"Усі проєкти",
+    prj1_t:"Робот-маніпулятор", prj2_t:"Розумний дім", prj3_t:"LEGO-болід", prj4_t:"Наші майстерні", prj5_t:"Космічна станція", prj6_t:"Код та ігри", prj7_t:"Інженерний міст", prj8_t:"Наукова лабораторія",
+    prj1_d:"Побудований учнем 9 років на заняттях з робототехніки.", prj2_d:"Проєкт з програмування - макет розумного будинку.",
+    prj3_d:"Командна робота над швидкісним болідом.", prj4_d:"Фото з занять та майстер-класів.",
+    prj5_d:"Конструкція з механізмами.", prj6_d:"Перші програми на Scratch.", prj7_d:"Міцна конструкція без цвяхів та клею.", prj8_d:"Веселі STEM-експерименти.",
+    prj_h1:"Наші роботи", prj_p:"Реальні проєкти наших учнів. Портфоліо оновлюється після кожного модуля.", prj_pn:"📌 Місце для реальних фото та відео",
+    flt_all:"Усі", flt_rob:"Робототехніка", flt_code:"Програмування", flt_eng:"Інженерія", flt_work:"Майстерні",
+    
+    abt_tag:"Про нас", abt_title:"Більше ніж школа - простір для маленьких винахідників.",
+    abt_desc:"KidsRoboLab - це школа робототехніки та програмування для дітей. Ми навчаємо через гру, практику та творчість, допомагаючи розвивати логіку, креативність і технічне мислення.",
+    abt_l1:"Практичне навчання через власні проєкти", abt_l2:"Творчий підхід та розвиток уяви", abt_l3:"Сучасні технології та інструменти", abt_btn:"Дізнатися більше", abt_v:"Простір для маленьких винахідників",
+    abt_h1:"Про KidsRoboLab", abt_p:"Школа робототехніки та програмування для дітей у Києві.",
+    abt_phil:"Наша філософія", abt_h2:"Навчаємо через гру, практику та творчість",
+    abt_p1:"KidsRoboLab - це школа робототехніки та програмування для дітей. Ми навчаємо дітей через гру, практику та творчість, допомагаючи розвивати логіку, креативність і технічне мислення.",
+    abt_p2:"Наші учні створюють власні конструкції, вивчають механіку, робототехніку та програмування, відкриваючи для себе світ сучасних технологій.",
+    abt_v2:"Логіка · Креативність · Технології", abt_cta_t:"Приєднуйтесь до спільноти", abt_cta_d:"Запишіть дитину на пробне заняття.",
+    
+    val_tag:"Наші цінності", val_h2:"Що робить нас особливими",
+    val1_t:"Практичне навчання", val1_d:"Кожне заняття - це реальна практика та створення власного проєкту.",
+    val2_t:"Творчість", val2_d:"Ми заохочуємо експерименти та нестандартні рішення.",
+    val3_t:"Сучасні технології", val3_d:"Діти знайомляться з інструментами, що використовують інженери.",
+    val4_t:"Досягнення учнів", val4_d:"Портфоліо реальних робіт - привід пишатися та рости.",
+    val5_t:"Репутація", val5_d:"Прозорість, відкритість та довіра батьків.",
+    val6_t:"Команда", val6_d:"Педагоги, які люблять технології та дітей.",
+    
+    cta_title:"Готові до нових відкриттів?", cta_desc:"Запишіть дитину на пробне заняття та відкрийте для неї світ технологій!", cta_btn:"Написати в Telegram",
+    faq_tag:"Питання", faq_title:"Часті запитання", faq_sub:"Коротко про формат занять, обладнання та запис",
+    faq1_q:"Чи потрібна попередня підготовка для вступу?", faq1_a:"Ні, жодної підготовки не потрібно. Ми починаємо з базових речей і поступово ускладнюємо проєкти відповідно до віку дитини (4–11 років).",
+    faq2_q:"Яке обладнання використовується на заняттях?", faq2_a:"Ми працюємо з наборами LEGO Education (WeDo 2.0) та ноутбуками. Для виїзних офлайн-занять у школах і садочках усе обладнання привозимо з собою.",
+    faq3_q:"У яких форматах проходять заняття?", faq3_a:"Є онлайн-заняття (групові та індивідуальні, можна записатися на пробне) та офлайн-заняття на виїзд у приватних школах, садочках і таборах Києва.",
+    faq4_q:"Якою мовою проходить навчання?", faq4_a:"Навчання проходить українською мовою у дружній та підтримуючій атмосфері.",
+    tg_fab:"Telegram",
+    
+    sch_h1:"Для шкіл", sch_p:"Освітні воркшопи KidsRoboLab на території вашого закладу.",
+    sch_tag:"Партнерство", sch_h2:"Приводимо сучасні технології до вашої школи",
+    sch_p1:"KidsRoboLab проводить виїзні освітні активності з робототехніки та програмування для учнів початкової школи.",
+    sch_p2:"Ми беремо на себе підготовку, обладнання та проведення занять - вам залишається лише обрати дату.",
+    sch_f1_t:"Готові програми", sch_f1_d:"Адаптовані під вік та рівень учнів.",
+    sch_f2_t:"Обладнання з собою", sch_f2_d:"Привозимо все необхідне.",
+    sch_f3_t:"Досвідчені викладачі", sch_f3_d:"Працюють з дітьми щодня.",
+    sch_f4_t:"Практичний результат", sch_f4_d:"Кожна дитина створює проєкт.",
+    sch_v:"Воркшопи у вашій школі", sch_how:"Як це працює", sch_steps:"Три простих кроки",
+    sch_s1_t:"Заявка", sch_s1_d:"Ви залишаєте заявку через Telegram або форму.",
+    sch_s2_t:"Узгодження", sch_s2_d:"Ми обираємо формат, дату та програму заходу.",
+    sch_s3_t:"Проведення", sch_s3_d:"Приїжджаємо з обладнанням та проводимо заняття.",
+    sch_cta_t:"Зацікавлені у співпраці?", sch_cta_d:"Напишіть нам - обговоримо деталі партнерства.",
+    
+    cnt_h1:"Контакти", cnt_p:"Зв'яжіться з нами зручним способом - ми відповімо швидко.",
+    cnt_tg:"@kidsrobolab · Основний канал", cnt_loc_t:"Локація", cnt_loc_d:"Київ, Україна", cnt_sch_t:"Графік", cnt_sch_d:"Пн–Сб · за попереднім записом",
+    
+    frm_h3:"Записатися на пробне заняття", frm_p:"Заповніть форму - ми зв'яжемося з вами найближчим часом.",
+    frm_l1:"Ім'я батьків *", frm_ph1:"Ваше ім'я", frm_l2:"Вік дитини *", frm_opt:"Оберіть вік",
+    frm_age4:"4 роки", frm_age5:"5 років", frm_age6:"6 років", frm_age7:"7 років", frm_age8:"8 років", frm_age9:"9 років", frm_age10:"10 років", frm_age11:"11 років",
+    frm_l3:"Цікавить курс", frm_c1:"Робототехніка", frm_c2:"Програмування", frm_c3:"Інженерія та STEM", frm_c4:"Інше",
+    frm_l4:"Формат навчання", frm_f1:"Офлайн", frm_f2:"Онлайн", frm_l5:"Контакт (Telegram / телефон) *", frm_btn:"Надіслати заявку",
+    frm_ok_t:"Дякуємо за заявку!", frm_ok_d:"Ми отримали вашу заявку та зв'яжемося з вами найближчим часом.", frm_ok_tg:"Або напишіть нам напряму в Telegram:", frm_ok_btn:"Відкрити Telegram",
+    
+    cd_cta:"Записатися на пробне", cd_learn:"Що вивчає дитина", cd_create:"Що створює дитина", cd_how:"Як проходять заняття", cd_proj:"Приклади проєктів",
+    
+    ftr_desc:"Школа робототехніки та програмування для дітей 4–11 років. Київ, Україна.",
+    ftr_nav:"Навігація", ftr_home:"Головна", ftr_info:"Інформація", ftr_trial:"Пробне заняття", ftr_cont:"Контакти",
+    ftr_rights:"Усі права захищені.", ftr_made:"Зроблено з 💖 для маленьких винахідників",
+    
+    more:"Дізнатися більше →"
+  },
+  en: {
+    page_title: "KidsRoboLab - Robotics & Programming School | Kyiv",
+    nav_courses:"Courses", nav_about:"About Us", nav_projects:"Our Projects", nav_schools:"For Schools", nav_contacts:"Contacts", nav_cta:"Book a Trial",
+    hero_badge:"Kyiv · Ages 4–11",
+    hero_title:"The future starts with <span class='accent'>small ideas!</span>",
+    hero_sub:"KidsRoboLab - a robotics and programming school for children aged 4 to 11.",
+    hero_desc:"We teach children to create, code and think creatively through play and practice.",
+    hero_cta1:"Book a Trial Lesson", hero_cta2:"Learn More",
+    hero_stat1:"years", hero_stat2:"practice", hero_stat3_b:"Online / Offline", hero_stat3:"formats",
+    tag1:"🔧 Robotics", tag2:"💻 Programming", tag3:"🎨 Creativity",
+    
+    tag1_title:"Robotics", tag1_desc:"Children learn to build robots, understand mechanics and sensors. Practice with LEGO and modern kits.",
+    tag2_title:"Programming", tag2_desc:"Visual programming (Scratch), creating own games, animations and first algorithms.",
+    tag3_title:"Creativity", tag3_desc:"Development of creativity, creating art objects, toys and combining art with technology.",
+    tag_modal_btn:"Go to Courses",
+
+    adv_tag:"Benefits", adv_title:"Why Parents Choose Us", adv_sub:"We've created an environment where children learn with joy",
+    adv1_t:"Ages 4–11", adv1_d:"Education adapted for primary and middle school-age children.",
+    adv2_t:"Practice", adv2_d:"Children build their own projects - from first constructions to programs.",
+    adv3_t:"Online & Offline", adv3_d:"Convenient learning formats: in class or at home in front of a screen.",
+    adv4_t:"Group & Individual", adv4_d:"Formats for different goals: teamwork or personal pace.",
+    
+    crs_tag:"Directions", crs_title:"Our Courses", crs_sub:"Choose the direction your child will love most", crs_all:"All Courses",
+    crs_h1:"Our Courses", crs_p:"Learning directions for children aged 4–11. Choose what your child will love.",
+    crs_cta_t:"Not sure what to choose?", crs_cta_d:"Book a trial lesson - we'll help you pick the right direction.", crs_cta_b:"Book Now",
+    
+    prj_tag:"Portfolio", prj_title:"Our Projects", prj_sub:"Real projects by our students", prj_note:"📌 Placeholder for real student photos", prj_all:"All Projects",
+    prj1_t:"Robot Manipulator", prj2_t:"Smart Home", prj3_t:"LEGO Race Car", prj4_t:"Our Workshops", prj5_t:"Space Station", prj6_t:"Code & Games", prj7_t:"Engineering Bridge", prj8_t:"Science Lab",
+    prj1_d:"Built by a 9-year-old student in robotics class.", prj2_d:"Programming project - a smart home mockup.",
+    prj3_d:"Teamwork on a high-speed race car.", prj4_d:"Photos from classes and workshops.",
+    prj5_d:"Construction with mechanisms.", prj6_d:"First programs in Scratch.", prj7_d:"Strong structure built without glue or nails.", prj8_d:"Fun STEM experiments.",
+    prj_h1:"Our Projects", prj_p:"Real projects by our students. The portfolio is updated after each module.", prj_pn:"📌 Placeholder for real photos & videos",
+    flt_all:"All", flt_rob:"Robotics", flt_code:"Programming", flt_eng:"Engineering", flt_work:"Workshops",
+    
+    abt_tag:"About Us", abt_title:"More than a school - a space for young inventors.",
+    abt_desc:"KidsRoboLab is a robotics and programming school for children. We teach through play, practice and creativity, helping develop logic, creativity and technical thinking.",
+    abt_l1:"Practical learning through own projects", abt_l2:"Creative approach and imagination development", abt_l3:"Modern technologies and tools", abt_btn:"Learn More", abt_v:"A space for young inventors",
+    abt_h1:"About KidsRoboLab", abt_p:"Robotics and programming school for children in Kyiv.",
+    abt_phil:"Our Philosophy", abt_h2:"We teach through play, practice and creativity",
+    abt_p1:"KidsRoboLab is a robotics and programming school for children. We teach children through play, practice and creativity, helping develop logic, creativity and technical thinking.",
+    abt_p2:"Our students build their own constructions, learn mechanics, robotics and programming, discovering the world of modern technologies.",
+    abt_v2:"Logic · Creativity · Technology", abt_cta_t:"Join the Community", abt_cta_d:"Book a trial lesson for your child.",
+    
+    val_tag:"Our Values", val_h2:"What Makes Us Special",
+    val1_t:"Practical Learning", val1_d:"Every lesson is real practice and creating your own project.",
+    val2_t:"Creativity", val2_d:"We encourage experimentation and unconventional solutions.",
+    val3_t:"Modern Technologies", val3_d:"Children get to know the tools engineers use.",
+    val4_t:"Student Achievements", val4_d:"A portfolio of real work - a reason to be proud and grow.",
+    val5_t:"Reputation", val5_d:"Transparency, openness and parents' trust.",
+    val6_t:"Team", val6_d:"Teachers who love technology and children.",
+    
+    cta_title:"Ready for New Discoveries?", cta_desc:"Book a trial lesson for your child and open the world of technology!", cta_btn:"Message on Telegram",
+    faq_tag:"FAQ", faq_title:"Frequently Asked Questions", faq_sub:"Quick answers about class formats, equipment, and enrollment",
+    faq1_q:"Is any prior preparation required?", faq1_a:"No preparation is needed. We start with the basics and gradually increase project complexity based on your child's age (4–11 years).",
+    faq2_q:"What equipment is used in classes?", faq2_a:"We work with LEGO Education (WeDo 2.0) kits and laptops. For on-site offline workshops at schools and kindergartens, we bring all equipment with us.",
+    faq3_q:"What learning formats are available?", faq3_a:"We offer online classes (group and individual, with a trial lesson) and on-site offline workshops at private schools, kindergartens, and camps in Kyiv.",
+    faq4_q:"What language are classes taught in?", faq4_a:"Classes are taught in Ukrainian in a friendly and supportive environment.",
+    tg_fab:"Telegram",
+    
+    sch_h1:"For Schools", sch_p:"KidsRoboLab educational workshops at your institution.",
+    sch_tag:"Partnership", sch_h2:"Bringing Modern Technologies to Your School",
+    sch_p1:"KidsRoboLab conducts on-site educational activities in robotics and programming for primary school students.",
+    sch_p2:"We handle preparation, equipment and lessons - you just need to pick a date.",
+    sch_f1_t:"Ready-made Programs", sch_f1_d:"Adapted to students' age and level.",
+    sch_f2_t:"Equipment Included", sch_f2_d:"We bring everything needed.",
+    sch_f3_t:"Experienced Teachers", sch_f3_d:"Work with children every day.",
+    sch_f4_t:"Practical Results", sch_f4_d:"Every child creates a project.",
+    sch_v:"Workshops at Your School", sch_how:"How It Works", sch_steps:"Three Simple Steps",
+    sch_s1_t:"Request", sch_s1_d:"You submit a request via Telegram or form.",
+    sch_s2_t:"Coordination", sch_s2_d:"We choose the format, date and program.",
+    sch_s3_t:"Delivery", sch_s3_d:"We arrive with equipment and conduct the lessons.",
+    sch_cta_t:"Interested in Cooperation?", sch_cta_d:"Write to us - we'll discuss the details.",
+    
+    cnt_h1:"Contacts", cnt_p:"Contact us in a convenient way - we'll respond quickly.",
+    cnt_tg:"@kidsrobolab · Main channel", cnt_loc_t:"Location", cnt_loc_d:"Kyiv, Ukraine", cnt_sch_t:"Hours", cnt_sch_d:"Mon–Sat · by appointment",
+    
+    frm_h3:"Book a Trial Lesson", frm_p:"Fill out the form - we'll contact you soon.",
+    frm_l1:"Parent's Name *", frm_ph1:"Your name", frm_l2:"Child's Age *", frm_opt:"Select age",
+    frm_age4:"4 years", frm_age5:"5 years", frm_age6:"6 years", frm_age7:"7 years", frm_age8:"8 years", frm_age9:"9 years", frm_age10:"10 years", frm_age11:"11 years",
+    frm_l3:"Interested Course", frm_c1:"Robotics", frm_c2:"Programming", frm_c3:"Engineering & STEM", frm_c4:"Other",
+    frm_l4:"Learning Format", frm_f1:"Offline", frm_f2:"Online", frm_l5:"Contact (Telegram / phone) *", frm_btn:"Submit Request",
+    frm_ok_t:"Thank You for Your Request!", frm_ok_d:"We've received your request and will contact you soon.", frm_ok_tg:"Or message us directly on Telegram:", frm_ok_btn:"Open Telegram",
+    
+    cd_cta:"Book a Trial", cd_learn:"What Your Child Learns", cd_create:"What Your Child Creates", cd_how:"How Lessons Work", cd_proj:"Project Examples",
+    
+    ftr_desc:"Robotics and programming school for children aged 4–11. Kyiv, Ukraine.",
+    ftr_nav:"Navigation", ftr_home:"Home", ftr_info:"Information", ftr_trial:"Trial Lesson", ftr_cont:"Contacts",
+    ftr_rights:"All rights reserved.", ftr_made:"Made with 💖 for young inventors",
+    
+    more:"Learn More →"
+  }
+};
+
+/* =========================================================
+   3. DATA (Courses & Projects)
+   ========================================================= */
+const courses = [
+  {id:'robotics', emoji:'🤖', img:'images/robotics.jpg',
+   uk:{title:'Робототехніка', age:'4–11 років', desc:'Діти збирають та програмують роботів на LEGO Education, вивчають механіку і сенсори.', learn:['Основи механіки','Робота з сенсорами','Основи програмування роботів'], create:['Власні конструкції','Рухомих роботів','Ігрові проєкти'], how:'Заняття поєднують теорію, практику та гру. Кожна дитина працює над власним проєктом.', projects:['Робот-маніпулятор','Розумна машина','Робот-художник']},
+   en:{title:'Robotics', age:'4–11 years', desc:'Children build and program LEGO Education robots, learn mechanics and sensors.', learn:['Basics of mechanics','Working with sensors','Robot programming basics'], create:['Own constructions','Moving robots','Game projects'], how:'Lessons combine theory, practice and play. Each child works on their own project.', projects:['Robot Manipulator','Smart Car','Robot Painter']}},
+  {id:'programming', emoji:'💻', img:'images/programming.jpg',
+   uk:{title:'Програмування', age:'4–10 років', desc:'Індивідуальні та групові заняття з Scratch Jr, ігри та перші алгоритми для дітей.', learn:['Алгоритми','Логіка','Scratch Jr та візуальне програмування'], create:['Власні ігри','Анімації','Інтерактивні історії'], how:'Вчимося через створення власних ігрових проєктів та анімацій.', projects:['Гра-лабіринт','Анімаційна історія','Мультиплікатор']},
+   en:{title:'Programming', age:'4–10 years', desc:'Individual and group Scratch Jr classes, games and first algorithms for kids.', learn:['Algorithms','Logic','Scratch Jr & visual programming'], create:['Own games','Animations','Interactive stories'], how:'Learn by creating your own game projects and animations.', projects:['Maze Game','Animated Story','Cartoon Maker']}},
+  {id:'stem', emoji:'🔧', img:'images/engineering.jpg',
+   uk:{title:'Інженерія та STEM', age:'5–10 років', desc:'Інженерні проєкти, конструювання механізмів з моторами та наукові експерименти.', learn:['Конструювання','Фізика в дії','Проєктне мислення'], create:['Мости та конструкції','Механізми з моторами','STEM-макети'], how:'Діти розв\'язують реальні інженерні задачі через експерименти.', projects:['Міст да Вінчі','Вітряк','Катапульта']},
+   en:{title:'Engineering & STEM', age:'5–10 years', desc:'Engineering projects, motorized mechanisms and science experiments.', learn:['Construction','Physics in action','Project thinking'], create:['Bridges & structures','Motorized mechanisms','STEM mockups'], how:'Children solve real engineering tasks through experiments.', projects:['Da Vinci Bridge','Windmill','Catapult']}},
+  {id:'creative', emoji:'🎨', img:'images/creative.jpg',
+   uk:{title:'Творча майстерня', age:'3–8 років', desc:'LEGO-конструювання та поєднання творчості з технологіями для наймолодших.', learn:['Творче мислення','Робота в команді','Основи технологій'], create:['Робот-художник','Творчі проєкти','Механічні іграшки'], how:'Гра, творчість та перші технологічні відкриття.', projects:['Робот-художник','Світлова картина','Механічна іграшка']},
+   en:{title:'Creative Lab', age:'3–8 years', desc:'LEGO building and combining creativity with technology for the youngest.', learn:['Creative thinking','Teamwork','Technology basics'], create:['Robot Painter','Creative projects','Mechanical toys'], how:'Play, creativity and first technological discoveries.', projects:['Robot Painter','Light Painting','Mechanical Toy']}}
+];
+
+const projects = [
+  {id:'prj3', cat:'robotics', img:'images/robotics.jpg'},
+  {id:'prj6', cat:'code', img:'images/programming.jpg'},
+  {id:'prj7', cat:'engineering', img:'images/engineering.jpg'},
+  {id:'prj4', cat:'workshop', img:'images/workshop.jpg'}
+];
+
+/* =========================================================
+   4. STATE & LANGUAGE LOGIC
+   ========================================================= */
+let currentLang = 'uk';
+let activeCourseId = null;
+
+function setLang(lang) {
+  if (!dict[lang]) return;
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.documentElement.lang = lang;
+  document.title = dict[lang].page_title;
+  
+  document.querySelectorAll('[data-lang]').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[lang][key] !== undefined) {
+      el.innerHTML = dict[lang][key];
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.dataset.i18nPh;
+    if (dict[lang][key] !== undefined) {
+      el.setAttribute('placeholder', dict[lang][key]);
+    }
+  });
+
+  renderCourses();
+  
+  const activeFilterBtn = document.querySelector('.filter-btn.active');
+  const activeFilter = activeFilterBtn ? activeFilterBtn.getAttribute('onclick').match(/'([^']+)'/)[1] : 'all';
+  renderProjects(activeFilter);
+  
+  if (document.getElementById('page-course-detail').classList.contains('active') && activeCourseId) {
+    openCourse(activeCourseId);
+  }
+}
+
+/* =========================================================
+   5. RENDERING
+   ========================================================= */
+function courseCard(c) {
+  const t = c[currentLang];
+  return `<div class="course-card">
+    <div class="course-visual"><img src="${c.img}" alt="${t.title}" loading="lazy"></div>
+    <div class="course-body">
+      <span class="course-age">👶 ${t.age}</span>
+      <h3>${t.title}</h3>
+      <p>${t.desc}</p>
+      <a href="#" class="course-link" onclick="openCourse('${c.id}');return false;">${dict[currentLang].more}</a>
+    </div>
+  </div>`;
+}
+
+function renderCourses() {
+  const home = document.getElementById('homeCourses');
+  const all = document.getElementById('allCourses');
+  if (home) home.innerHTML = courses.slice(0, 3).map(courseCard).join('');
+  if (all) all.innerHTML = courses.map(courseCard).join('');
+}
+
+function renderProjects(filter = 'all') {
+  const t = dict[currentLang];
+  const card = p => `<div class="gallery-item" onclick="openProject('${p.id}')">
+      <img src="${p.img}" alt="${t[p.id + '_t'] || 'Project'}" loading="lazy">
+      <div class="label"><b>${t[p.id + '_t'] || 'Project'}</b><span>${t[p.id + '_d'] || ''}</span></div>
+    </div>`;
+  const hp = document.getElementById('homeProjects');
+  if (hp) hp.innerHTML = projects.map(card).join('');
+  const g = document.getElementById('projectGallery');
+  if (!g) return;
+  const list = filter === 'all' ? projects : projects.filter(p => p.cat === filter);
+  g.innerHTML = list.map(card).join('');
+}
+
+/* =========================================================
+   6. NAVIGATION & UI
+   ========================================================= */
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.querySelector('.menu-toggle')?.classList.remove('open');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === page);
+  });
+}
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.querySelector('.menu-toggle').classList.toggle('open');
+}
+
+/* =========================================================
+   7. COURSE DETAIL
+   ========================================================= */
+function openCourse(id) {
+  const c = courses.find(x => x.id === id);
+  if (!c) return;
+  activeCourseId = id;
+  const t = c[currentLang];
+  const d = dict[currentLang];
+
+  document.getElementById('cd-breadcrumb').textContent = t.title;
+  document.getElementById('cd-emoji').innerHTML = `<img src="${c.img}" alt="${t.title}">`;
+  document.getElementById('cd-title').textContent = t.title;
+  document.getElementById('cd-age').textContent = t.age;
+  document.getElementById('cd-desc').textContent = t.desc;
+  document.getElementById('cd-learn').innerHTML = t.learn.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('cd-create').innerHTML = t.create.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('cd-how').textContent = t.how;
+  document.getElementById('cd-projects').innerHTML = t.projects.map(x => `<li>${x}</li>`).join('');
+  
+  const h3s = document.querySelectorAll('#page-course-detail h3');
+  if(h3s[0]) h3s[0].textContent = d.cd_learn;
+  if(h3s[1]) h3s[1].textContent = d.cd_create;
+  if(h3s[2]) h3s[2].textContent = d.cd_how;
+  if(h3s[3]) h3s[3].textContent = d.cd_proj;
+
+  nav('course-detail');
+}
+
+/* =========================================================
+   8. MODALS (Projects & Tags)
+   ========================================================= */
+function openProject(id) {
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  const t = dict[currentLang];
+  
+  document.getElementById('modalProjectContent').style.display = 'block';
+  document.getElementById('modalTagContent').style.display = 'none';
+
+  const mImg = document.getElementById('m-img');
+  mImg.src = p.img;
+  mImg.alt = t[id + '_t'] || '';
+  document.getElementById('m-title').textContent = t[id + '_t'] || "-";
+  document.getElementById('m-desc').textContent = t[id + '_d'] || t.prj_note;
+  document.getElementById('infoModal').classList.add('open');
+}
+
+function openTagModal(tagId) {
+  const t = dict[currentLang];
+  
+  document.getElementById('modalProjectContent').style.display = 'none';
+  document.getElementById('modalTagContent').style.display = 'block';
+
+  document.getElementById('tag-modal-icon').textContent = t[tagId].split(' ')[0];
+  document.getElementById('tag-modal-title').textContent = t[tagId + '_title'];
+  document.getElementById('tag-modal-desc').textContent = t[tagId + '_desc'];
+  
+  document.getElementById('infoModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('infoModal').classList.remove('open');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(cat);
+}
+
+/* =========================================================
+   9. FORM
+   ========================================================= */
+/* =========================================================
+   ОТПРАВКА ЗАЯВКИ В TELEGRAM БОТ
+   ========================================================= */
+const TELEGRAM_BOT_TOKEN = "ВСТАВЬ_СЮДА_ТОКЕН_БОТА"; // Пример: "123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ"
+const TELEGRAM_ADMIN_ID = "ВСТАВЬ_СЮДА_ТВОЙ_ADMIN_ID";    // Пример: "987654321"
+
+async function submitFormToTelegram(e) {
+  e.preventDefault();
+
+  // Собираем данные из полей
+  const parentName = document.getElementById('parentName').value;
+  const childAge = document.getElementById('childAge').value;
+  const courseName = document.getElementById('courseName').value;
+  const userContact = document.getElementById('userContact').value;
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const text = `🚨 <b>Нова заявка з сайту KidsRoboLab!</b>\n\n` +
+               `👤 <b>Ім'я батьків:</b> ${esc(parentName)}\n` +
+               `👶 <b>Вік дитини:</b> ${esc(childAge)}\n` +
+               `💻 <b>Курс:</b> ${esc(courseName)}\n` +
+               `📞 <b>Контакт:</b> ${esc(userContact)}`;
+
+  const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_ADMIN_ID,
+        text: text,
+        parse_mode: 'HTML'
+      })
+    });
+
+    if (response.ok) {
+      // Скрываем форму и показываем блок успеха
+      document.getElementById('contactFormWrap').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    } else {
+      alert('Помилка відправки. Перевірте токен бота та ID адміністратора.');
+    }
+  } catch (error) {
+    console.error('Помилка:', error);
+    alert('Сталася помилка мережі. Спробуйте ще раз.');
+  }
+}
+
+async function submitSchoolFormToTelegram(e) {
+  e.preventDefault();
+
+  const schoolName = document.getElementById('schoolName').value;
+  const schoolGrade = document.getElementById('schoolGrade').value;
+  const schoolContact = document.getElementById('schoolContact').value;
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const text = `🏫 <b>Нова заявка ВІД ШКОЛИ KidsRoboLab!</b>\n\n` +
+               `👤 <b>Ім'я:</b> ${esc(schoolName)}\n` +
+               `🎓 <b>Клас:</b> ${esc(schoolGrade || 'не вказано')}\n` +
+               `📞 <b>Контакт:</b> ${esc(schoolContact)}`;
+
+  const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_ADMIN_ID,
+        text: text,
+        parse_mode: 'HTML'
+      })
+    });
+
+    if (response.ok) {
+      document.getElementById('schoolFormWrap').style.display = 'none';
+      document.getElementById('schoolFormSuccess').classList.add('show');
+    } else {
+      alert('Помилка відправки. Перевірте токен бота та ID адміністратора.');
+    }
+  } catch (error) {
+    console.error('Помилка:', error);
+    alert('Сталася помилка мережі. Спробуйте ще раз.');
+  }
+}
+
+/* =========================================================
+   10. INIT
+   ========================================================= */
+document.getElementById('year').textContent = new Date().getFullYear();
+setLang(currentLang);
+</script>
+</body>
+</html>
